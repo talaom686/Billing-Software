@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mega Mall Billing System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛒</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🛒 Mega Mall Billing System</h1>
+            <p style="margin-top: 10px; opacity: 0.9;">Professional Web-Based Billing Solution</p>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Customer Section -->
+            <section class="customer-section">
+                <h2>Customer Information</h2>
+                <div class="form-group">
+                    <label for="customer-phone">Mobile No:</label>
+                    <input type="text" id="customer-phone" placeholder="Enter mobile number">
+                </div>
+                <div class="form-group">
+                    <label for="customer-name">Customer Name:</label>
+                    <input type="text" id="customer-name" placeholder="Enter customer name">
+                </div>
+                <div class="form-group">
+                    <label for="customer-email">Email:</label>
+                    <input type="email" id="customer-email" placeholder="Enter email address">
+                </div>
+            </section>
+
+            <!-- Product Section -->
+            <section class="product-section">
+                <h2>Product Selection</h2>
+                <div class="product-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="category">Select Category:</label>
+                            <select id="category">
+                                <option value="">Select Option</option>
+                                {% for category in categories %}
+                                <option value="{{ category }}">{{ category }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="subcategory">SubCategory:</label>
+                            <select id="subcategory" disabled>
+                                <option value="">Select subcategory</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="product">Product Name:</label>
+                            <select id="product" disabled>
+                                <option value="">Select product</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="price">Price:</label>
+                            <input type="number" id="price" readonly>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="quantity">Quantity:</label>
+                            <input type="number" id="quantity" value="1" min="1">
+                        </div>
+                        <div class="form-group">
+                            <button type="button" id="add-to-cart" class="btn btn-primary">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Search Section -->
+            <section class="search-section">
+                <h2>Search Bill</h2>
+                <div class="search-form">
+                    <input type="text" id="search-bill" placeholder="Enter bill number">
+                    <button type="button" id="search-btn" class="btn btn-secondary">Search</button>
+                </div>
+            </section>
+        </div>
+
+        <!-- Bill Area and Cart -->
+        <div class="bill-container">
+            <!-- Cart Items -->
+            <section class="cart-section">
+                <h2>Shopping Cart</h2>
+                <div class="cart-items" id="cart-items">
+                    <!-- Cart items will be populated here -->
+                </div>
+            </section>
+
+            <!-- Bill Area -->
+            <section class="bill-section">
+                <h2>Bill Area</h2>
+                <div class="bill-area" id="bill-area">
+                    <div class="bill-header">
+                        <h3>MEGA MALL BILLING SYSTEM</h3>
+                        <div class="divider"></div>
+                        <p>Bill Number: <span id="bill-number">{{ bill_no }}</span></p>
+                        <p>Customer Name: <span id="bill-customer-name">-</span></p>
+                        <p>Phone Number: <span id="bill-customer-phone">-</span></p>
+                        <p>Email: <span id="bill-customer-email">-</span></p>
+                        <div class="divider"></div>
+                        <div class="bill-table-header">
+                            <span>Product</span>
+                            <span>Qty</span>
+                            <span>Price</span>
+                            <span>Total</span>
+                        </div>
+                        <div class="divider"></div>
+                    </div>
+                    <div class="bill-items" id="bill-items">
+                        <!-- Bill items will be populated here -->
+                    </div>
+                    <div class="bill-footer" id="bill-footer" style="display: none;">
+                        <div class="divider"></div>
+                        <p>Sub Total: Rs. <span id="bill-subtotal">0</span></p>
+                        <p>Tax (18%): Rs. <span id="bill-tax">0</span></p>
+                        <div class="divider"></div>
+                        <p class="total-amount">TOTAL AMOUNT: Rs. <span id="bill-total">0</span></p>
+                        <div class="divider"></div>
+                        <div class="thank-you">
+                            <p>Thank You For Shopping!</p>
+                            <p>Visit Again Soon!</p>
+                        </div>
+                        <div class="divider"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Bill Counter Section -->
+        <section class="bill-counter">
+            <h2>Bill Summary</h2>
+            <div class="counter-form">
+                <div class="form-group">
+                    <label for="sub-total">Sub Total:</label>
+                    <input type="text" id="sub-total" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="tax">Tax (18%):</label>
+                    <input type="text" id="tax" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="total">Total:</label>
+                    <input type="text" id="total" readonly>
+                </div>
+            </div>
+        </section>
+
+        <!-- Action Buttons -->
+        <section class="action-buttons">
+            <button type="button" id="generate-bill" class="btn btn-success">Generate Bill</button>
+            <button type="button" id="save-bill" class="btn btn-info">Save Bill</button>
+            <button type="button" id="print-bill" class="btn btn-warning">Print</button>
+            <button type="button" id="clear-all" class="btn btn-clear">Clear</button>
+            <button type="button" id="exit-app" class="btn btn-exit">Exit</button>
+        </section>
+    </div>
+
+    <!-- Success/Error Messages -->
+    <div id="message-container" class="message-container"></div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
